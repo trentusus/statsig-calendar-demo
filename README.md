@@ -1,4 +1,32 @@
-# Getting Started with Create React App
+# Calendar App with Statsig Integration
+
+This React app demonstrates how to use Statsig's `calendar_cta_banner` experiment/feature gate to conditionally show a calendar integration banner.
+
+## Statsig Setup
+
+This app uses the **@statsig/react-bindings** package (the modern Statsig React SDK).
+
+### Configuration Type
+
+The implementation depends on how `calendar_cta_banner` is configured in your Statsig console:
+
+**Current Implementation (Experiment):**
+- Uses `useExperiment('calendar_cta_banner')`
+- Expects a parameter called `show_banner` (boolean)
+- Good for A/B testing different banner variations
+
+**Alternative (Feature Gate):**
+- If `calendar_cta_banner` is a simple on/off gate, use `useGateValue('calendar_cta_banner')`
+- See `IMPLEMENTATION_OPTIONS.md` for the alternative code
+
+### Setup Steps
+
+1. Ensure `calendar_cta_banner` is created in your [Statsig Console](https://console.statsig.com)
+2. If using as an experiment, add a boolean parameter named `show_banner`
+3. The SDK key is already configured in `App.js`
+4. Run `npm start` to test
+
+## Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
