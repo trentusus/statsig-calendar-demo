@@ -1,4 +1,4 @@
-import { StatsigProvider, useExperiment } from '@statsig/react-bindings';
+import { StatsigProvider, useExperiment, logEvent } from '@statsig/react-bindings';
 import './App.css';
 
 // Load Statsig client key from environment variable
@@ -17,6 +17,8 @@ function CalendarBanner() {
     return null;
   }
 
+  logEvent('calendar_cta_banner', { showBanner });
+  
   return (
     <div className="banner">
       <h2>📅 Calendar Integration Available!</h2>
